@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jornada da Química - Módulo 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1>Jornada da Química</h1>
+        <h2>Módulo 1 — Explorador da Ciência</h2>
+        <p>
+          O Monstro da Química despertou e está espalhando confusão entre ciência,
+          tecnologia e os fenômenos da matéria. Sua missão é derrotá-lo dominando
+          os conceitos do módulo 1.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="story">
+      <div class="card professor-card">
+        <img src="img/prof-vini.png" alt="Professor Vini">
+        <div>
+          <h3>Seu guia na missão</h3>
+          <p>
+            Eu serei seu mentor nesta jornada. Cada conceito aprendido enfraquece
+            o monstro. Cada erro corrigido torna você mais forte.
+          </p>
+        </div>
+      </div>
+
+      <div class="card monster-card">
+        <img src="img/monstro.png" alt="Monstro da Química">
+        <div>
+          <h3>O inimigo do módulo 1</h3>
+          <p>
+            O monstro cresce quando alguém confunde ciência com tecnologia ou
+            não consegue identificar corretamente fenômenos físicos e químicos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission card">
+      <h3>Objetivos do módulo</h3>
+      <ul>
+        <li>Diferenciar ciência de tecnologia</li>
+        <li>Reconhecer fenômenos físicos</li>
+        <li>Reconhecer fenômenos químicos</li>
+      </ul>
+    </section>
+
+    <section class="battle card">
+      <h3>Inicie a batalha</h3>
+      <p>
+        Para conquistar a recompensa do módulo, você deverá completar o quiz e
+        atingir a pontuação máxima.
+      </p>
+      <a class="battle-button" href="https://forms.gle/UssfkvGBw7TpDTD46" target="_blank">
+        ⚔️ Iniciar batalha
+      </a>
+    </section>
+
+    <section class="validation card">
+      <h3>Validar sua vitória</h3>
+      <p>
+        Após finalizar o quiz, informe seu e-mail institucional para verificar
+        automaticamente se a conquista foi desbloqueada.
+      </p>
+
+      <input type="email" id="emailInput" placeholder="seuemail@instituicao.edu.br">
+      <br>
+      <button onclick="validarBadge()">Verificar conquista</button>
+
+      <div id="resultado"></div>
+
+      <div id="badgeLiberado" class="badge-box" style="display: none;">
+        <h3>🏆 Conquista desbloqueada!</h3>
+        <img class="badge" src="img/badge-modulo1.png" alt="Recompensa do módulo 1">
+        <p>
+          Você derrotou o Monstro da Ciência e desbloqueou a recompensa do
+          <strong>Módulo 1</strong>!
+        </p>
+        <p>
+          Agora mostre que sua conquista nos stories e marque @prof.viniquimica
+        </p>
+      </div>
+    </section>
+
+    <section class="reward card">
+      <h3>Recompensa do módulo</h3>
+      <img class="badge" src="img/Recompensa-modulo.png" alt="Recompensa do módulo 1">
+      <p>
+        Ao vencer este desafio, você desbloqueará esta recompensa especial do
+        <strong>Módulo 1</strong>.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    async function validarBadge() {
+      const email = document.getElementById("emailInput").value.trim().toLowerCase();
+      const resultado = document.getElementById("resultado");
+      const badge = document.getElementById("badgeLiberado");
+
+      if (!email) {
+        resultado.innerHTML = "⚠️ Digite seu e-mail institucional.";
+        resultado.style.color = "#c0392b";
+        badge.style.display = "none";
+        return;
+      }
+
+      const scriptURL = "https://script.google.com/macros/s/AKfycbwj23E1Xshc_AGkfY2R9Tj2xVYqMf6CYGQy0sKfbwHMgkNWHRvUJJV3yt3hEa24Q0HKAg/exec";
+
+      try {
+        const response = await fetch(`${scriptURL}?email=${encodeURIComponent(email)}`);
+        const data = await response.json();
+
+        if (!data.success) {
+          resultado.innerHTML = "⚠️ " + data.message;
+          resultado.style.color = "#c0392b";
+          badge.style.display = "none";
+          return;
+        }
+
+        if (data.approved) {
+          resultado.innerHTML = "🏆 Vitória! Sua nota real foi 10. Recompensa desbloqueada com sucesso!";
+          resultado.style.color = "green";
+          badge.style.display = "block";
+        } else {
+          resultado.innerHTML = `⚠️ Sua nota registrada foi ${data.score}. Revise os conceitos e tente novamente!`;
+          resultado.style.color = "red";
+          badge.style.display = "none";
+        }
+      } catch (error) {
+        resultado.innerHTML = "⚠️ Não foi possível verificar sua conquista agora. Tente novamente em instantes.";
+        resultado.style.color = "#c0392b";
+        badge.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
